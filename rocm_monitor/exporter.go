@@ -292,7 +292,7 @@ func (e *Exporter) ExportPrometheus(w io.Writer) error {
 		if vramUtilPct > 80 {
 			vramHigh = 1.0
 		}
-		fmt.Fprintf(&buf, "# HELP rocm_gpu_vram_high_utilization VRAM utilization above 80%\n")
+		fmt.Fprintf(&buf, "# HELP rocm_gpu_vram_high_utilization VRAM utilization above 80%%\n")
 		fmt.Fprintf(&buf, "# TYPE rocm_gpu_vram_high_utilization gauge\n")
 		fmt.Fprintf(&buf, "rocm_gpu_vram_high_utilization{%s} %.0f %d\n", labels, vramHigh, timestamp)
 	}
